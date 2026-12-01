@@ -235,7 +235,7 @@
     pw2_h: "Cinco veces de vuelta",
     pw2: "En el primer año deberías recuperar al menos cinco veces lo que pagas. Si los números no lo muestran, te diré que no lo compres.",
     pw3_h: "Mapear, construir, operar",
-    pw3: "Un estudio corto y pagado de a dónde se van el tiempo y los clientes; luego la construcción, a precio fijo; luego una cuota mensual para que siga funcionando.",
+    pw3: "Mapeo a dónde se van tu tiempo y tus clientes y te lo muestro en una llamada. Lo recibes, y lo pagas, solo si trabajamos juntos. Luego la construcción a precio fijo y una cuota mensual para operarlo.",
     pw4_h: "Tres opciones",
     pw4: "Tres versiones de la misma solución, cada una con su precio, para que tú elijas hasta dónde llegar.",
     pw5_h: "Tus cuentas",
