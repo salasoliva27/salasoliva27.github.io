@@ -178,3 +178,15 @@ instead". The server already sent v15's J tile; his browser was showing the icon
 long after the file changes, so a new icon gets NEW file names: `icon-j.svg`, `img/icon-j-32.png`, `img/icon-j-180.png`
 (phones' home screens: the J on charcoal). The icon is the bare mark, no square around it. `favicon.svg` holds the same J
 for anything that still asks for the old name. Check: `verify-v16.mjs`.
+
+## v17 (2026-12-01): Rates says how an automation is priced
+
+Jano pasted a guide on pricing an AI automation (price the problem, not your time; the client gets back five times
+what they pay in year one; map, build, run; three options; the client owns the accounts; ask, don't pitch) and asked
+"how would you make this into a rule and even put it on my portafolio", then "yes" to the draft and "yes" to keeping
+$50/hour for contract work. Rates now opens with "How I price an automation": five numbered rules in one row on a
+computer (a mono numeral each, hairlines between, no frame or fill; two columns under 1100 px; stacked with the numeral
+beside its words on a phone), then the $50/hour and the AI adoption program, whose two prices are real quotes. Gone:
+"every fixed price is my hour estimate times the hourly rate" and the program's "94 h"; the old foot is rule 05. None
+of the guide's own figures are on the page (rule: only prices that trace to something real, no visible floor).
+Check: `verify-v17.mjs`.
