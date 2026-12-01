@@ -4,9 +4,9 @@ stage: dev
 phase: ""
 phaseProgress: 0
 summary: "Portfolio"
-lastSyncedAt: "2026-11-17T03:13:40.203Z"
-lastSyncedCommit: "2c31aca"
-lastSyncedCommitMessage: "Merge origin/main (plumbing — no pull into the shared tree)"
+lastSyncedAt: "2026-12-01T21:27:07.616Z"
+lastSyncedCommit: "0299e27"
+lastSyncedCommitMessage: "portfolio v17: Rates says how an automation is priced (five rules), $50/h kept f"
 ---
 
 ## Next Steps
