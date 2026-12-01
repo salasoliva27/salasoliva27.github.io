@@ -562,7 +562,31 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
 .product .amount { font-family: var(--display); font-size: 1.6rem; font-weight: 700; letter-spacing: -0.03em; }
 .product .hours { font-size: 0.86rem; color: var(--muted); }
 .product .extra { margin: 0.3rem 0 0.6rem; font-size: 0.9rem; color: var(--ink2); }
-.rates-foot { color: var(--muted); font-size: 0.88rem; margin: 1.6rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); }
+/* ── How I price an automation (v17 draft, 2026-12-01): five rules in one row, a numeral each, hairlines between;
+   no frame, no fill. On a phone they stack, the numeral beside its words. ── */
+.pw-kick { margin: 0 0 0.9rem; color: var(--link); }
+.price-way { list-style: none; margin: 0 0 2.2rem; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pw { display: flex; flex-direction: column; gap: 0.45rem; padding: 0.2rem 1.2rem 0.4rem; border-left: 1px solid var(--rule); }
+.pw:first-child { padding-left: 0; border-left: 0; }
+.pw-n { font-family: var(--mono, ui-monospace, monospace); font-size: 0.82rem; letter-spacing: 0.06em; color: var(--link); }
+.pw-h { font-size: 1.02rem; font-weight: 650; letter-spacing: -0.01em; color: var(--ink); }
+.pw-t { font-size: 0.93rem; line-height: 1.5; color: var(--ink2); }
+.js .price-way [data-reveal]:nth-child(2) { transition-delay: 0.06s; }
+.js .price-way [data-reveal]:nth-child(3) { transition-delay: 0.12s; }
+.js .price-way [data-reveal]:nth-child(4) { transition-delay: 0.18s; }
+.js .price-way [data-reveal]:nth-child(5) { transition-delay: 0.24s; }
+@media (max-width: 1100px) {
+  .price-way { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.4rem; }
+  .pw, .pw:first-child { padding: 1rem 0 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .pw:nth-child(odd) { padding-right: 1.4rem; }
+}
+@media (max-width: 720px) {
+  .price-way { grid-template-columns: 1fr; row-gap: 0; margin-bottom: 1.8rem; }
+  .pw, .pw:first-child, .pw:nth-child(odd) { display: grid; grid-template-columns: 2.6rem 1fr; column-gap: 0.4rem; row-gap: 0.3rem; padding: 0.95rem 0; }
+  .pw-n { grid-row: 1 / span 2; padding-top: 0.15rem; font-size: 0.9rem; }
+  .pw-h { font-size: 1.05rem; }
+  .pw-t { font-size: 0.98rem; }
+}
 
 /* ── Experience */
 .timeline { list-style: none; margin: 0; padding: 0; }

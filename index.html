@@ -329,25 +329,32 @@
       </div>
     </section>
 
-    <!-- ══ Rates ══ -->
+    <!-- ══ Rates ══ (v17 draft, 2026-12-01: an automation is priced by its problem, never by the hour; five rules, then the two prices that trace to something real) -->
     <section id="rates" class="sec-frame">
       <div class="sec-head">
         <h2><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><span data-i18n="rates_h">Rates</span></h2>
-        <p class="note" data-i18n="rates_note">For freelance and contract work, in USD. Every fixed price is my hour estimate times the hourly rate, so you can see the math. Scope is agreed in writing before any work starts.</p>
+        <p class="note" data-i18n="rates_note">For freelance and contract work, in USD. An automation is priced by what its problem costs you, never by the hour, and the scope is agreed in writing before any work starts.</p>
       </div>
+      <p class="kicker pw-kick" data-i18n="pw_kick">How I price an automation</p>
+      <ol class="price-way" aria-label="How I price an automation" data-i18n-attr="aria-label:pw_kick">
+        <li class="pw" data-reveal><span class="pw-n" aria-hidden="true">01</span><b class="pw-h" data-i18n="pw1_h">The problem first</b><span class="pw-t" data-i18n="pw1">We start from what it costs you a year, in hours and in clients who never got an answer. Your numbers, not mine.</span></li>
+        <li class="pw" data-reveal><span class="pw-n" aria-hidden="true">02</span><b class="pw-h" data-i18n="pw2_h">Five times back</b><span class="pw-t" data-i18n="pw2">In the first year you should get back at least five times what you pay. If the numbers don't show that, I'll tell you not to buy it.</span></li>
+        <li class="pw" data-reveal><span class="pw-n" aria-hidden="true">03</span><b class="pw-h" data-i18n="pw3_h">Map, build, run</b><span class="pw-t" data-i18n="pw3">A short paid study of where the time and the clients go, then the build at a fixed price, then a monthly fee to keep it running.</span></li>
+        <li class="pw" data-reveal><span class="pw-n" aria-hidden="true">04</span><b class="pw-h" data-i18n="pw4_h">Three options</b><span class="pw-t" data-i18n="pw4">Three versions of the same fix, each with its own price, so you choose how far to go.</span></li>
+        <li class="pw" data-reveal><span class="pw-n" aria-hidden="true">05</span><b class="pw-h" data-i18n="pw5_h">Your accounts</b><span class="pw-t" data-i18n="pw5">It runs on accounts in your name, and you pay AI and hosting straight to each provider, with no margin added.</span></li>
+      </ol>
       <div class="rates-grid">
         <div class="rate-hero">
           <div class="rate-big">$50<span data-i18n="rate_hour">/ hour</span></div>
-          <p data-i18n="rate_p">Consulting, data engineering, AI integration and automation, and anything that doesn't fit the program.</p>
+          <p data-i18n="rate_p">Consulting, data engineering and contract work, by the hour.</p>
         </div>
         <div class="product" id="p-adoption">
           <h4 data-i18n="prod_h">AI adoption program</h4>
           <p class="desc" data-i18n="prod_desc">For a company bringing AI into how it works: your own AI platform installed, the first workflows built with your team, and everyone taught to build their own. Twelve weeks, with two points where spending stops if it isn't being used.</p>
-          <p class="cost"><span class="amount">$4,700</span><span class="hours" data-i18n="prod_hours">94 h · 12 weeks</span></p>
+          <p class="cost"><span class="amount">$4,700</span><span class="hours" data-i18n="prod_hours">12 weeks</span></p>
           <p class="extra" data-i18n="prod_extra">Then $750/month for up to 10 people: platform, updates and 3 hours of work a month.</p>
         </div>
       </div>
-      <p class="rates-foot" data-i18n="rates_foot">AI and hosting costs (model subscriptions, databases) are paid by you directly to each provider, with no margin added.</p>
     </section>
 
     <!-- ══ Experience ══ -->
