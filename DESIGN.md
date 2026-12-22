@@ -190,3 +190,39 @@ beside its words on a phone), then the $50/hour and the AI adoption program, who
 "every fixed price is my hour estimate times the hourly rate" and the program's "94 h"; the old foot is rule 05. None
 of the guide's own figures are on the page (rule: only prices that trace to something real, no visible floor).
 Check: `verify-v17.mjs`.
+
+## v18 (2026-12-22): crystal, and what he publishes
+
+Jano: "i want you to update my portafolio, dont mention maia, i want you to instead inlcude the chronical footnote channel
+as well as my janus ai publications . also use more of a crystal premium look for the portafolio page, like the updates
+you have done to janus ai and to clippana". (MAIA was never on the page; the check keeps it out.)
+
+- **Crystal = glass over a ground that has something to show.** `crystal.css` holds every see-through value of the site and
+  is loaded after `style.css`; `style.css` holds none. The top bar and the section panes let about a third of what is
+  behind through, blurred; the pop-up windows a quarter in dark and a seventh in light (they stand over the page's
+  words). One pane is never inside another. As on clippana's development site: on a computer the bar is a pill clear
+  of the edges, on a phone it is attached to the top (his word of the same day). No blur available, or less transparency
+  asked for: every pane is solid.
+- **The ground is his own mark.** The J's three slabs and its lime tip, rendered as cut glass in Blender
+  (`portfolio-work/v18/crystal_j.py`): scattered and out of focus behind the page (`img/ground.avif`), whole on the first
+  screen (`img/j/00..32.webp`). Violet, lavender AND lime, because he finds a dark mode of one colour monotone.
+- **The page's one scroll scene, in a sentence:** scrolling turns the crystal J on the first screen while the slabs behind
+  the page rise. Nothing of it runs by a clock except the J's short turn on arrival. Less motion: all still.
+- **What I publish** (`#channels`): Chronicle Footnote as a cinema band playing the film in production, then JanusAI as six
+  real published pieces, each leading to its post. The film plays while it is on screen, else one piece at a time; one
+  Pause. The showreel has five scenes now (both channels in, the websites last).
+- **Must not resemble** clippana's home: no wall of clips beside a headline, no flat arrows behind bands.
+- **Read again on 2026-12-22** (source): JanusAI 196 posts, 24,340 views, best 1,383, 96% on TikTok (post-stats.json);
+  299 models (both model catalogues); 95 tasks that start on their own and 16 workflows on a clock (Janus's trigger
+  list); clippana 341 tests (its suite); the last eight news videos in the tracker's chart. New pictures of clippana.com
+  and of Janus (a sample conversation beside its Media Posting window, whose posts are public).
+- **UI UX Pro Max** (`"glassmorphism premium dark portfolio crystal" --domain style`): glass needs a vibrant ground, a thin
+  light edge, 4.5:1 checked. Its blur of 10–20 px was not enough here: 26 px leaves no shape behind the small print.
+- **Seen first:** linear.app (a dark first screen that is mostly one line and the product), aura.build, brittanychiang.com.
+  None has a crystal ground or a film on the page. Left out on purpose: an e-mail sign-up and a "book a call" button.
+- **Checks** (`C:/Users/salas/portfolio-work`): `node verify-v18.mjs [liveUrl]` (what v17 held, the links answer, the film and
+  a piece really play, the J turns, all still under less motion) and `node v18/contrast.mjs [liveUrl]` (every text against
+  the pixels behind it at every height of the page, both sizes and modes, and how much each kind of glass lets through).
+  `node v18/perf.mjs` times the frames: measure it only when no other job holds the graphics card.
+- **To rebuild:** `v18/patch.mjs` writes index.html, i18n.js and site.js from the committed v17; from now on edit the files
+  themselves.

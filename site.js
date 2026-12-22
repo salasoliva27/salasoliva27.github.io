@@ -1,4 +1,4 @@
-// Portfolio v9: everything clickable opens a window that explains it.
+// Everything clickable opens a window that explains it (since v9). What moves in the crystal look: crystal.js (v18).
 // - Window contents live hidden in .win-sources (so i18n.js translates them); a click copies one into a window.
 // - A step of an automation ("news-3") opens a small step window; steps of the same automation reuse it.
 // - A technology opens "where I've used it", built from the stacks on the page.
@@ -28,7 +28,7 @@
       liveNote: "A capture of the page as it was sent.",
       pause: "Pause",
       play: "Play",
-      cap: ["Janus IA — click the screen to open it.", "clippana.com, live since November 2026 — click to open the project.", null, "Frames from a published AI-news video — click to open the newsroom."],
+      cap: ["Janus IA — click the screen to open it.", "clippana.com, live since November 2026 — click to open the project.", "From Cannae, a film in production — click to see how it is made.", "Three published AI-news videos — click to open the newsroom.", null],
       siteCap: "click the page to open it",
       toLight: "Switch to light mode",
       toDark: "Switch to dark mode",
@@ -52,7 +52,7 @@
       liveNote: "Captura de la página tal como se envió.",
       pause: "Pausa",
       play: "Reproducir",
-      cap: ["Janus IA — haz clic en la pantalla para abrirlo.", "clippana.com, en vivo desde noviembre de 2026 — haz clic para abrir el proyecto.", null, "Cuadros de un video de noticias de IA publicado — haz clic para abrir la sala de noticias."],
+      cap: ["Janus IA — haz clic en la pantalla para abrirlo.", "clippana.com, en vivo desde noviembre de 2026 — haz clic para abrir el proyecto.", "De Cannae, una película en producción — haz clic para ver cómo se hace.", "Tres videos de noticias de IA publicados — haz clic para abrir la sala de noticias.", null],
       siteCap: "haz clic en la página para abrirla",
       toLight: "Cambiar a modo claro",
       toDark: "Cambiar a modo oscuro",
@@ -239,7 +239,13 @@
   const caption = reel && reel.querySelector(".reel-caption");
   const pauseBtn = reel && reel.querySelector(".reel-pause");
   const DUR = 7500;
-  const SITE_SCENE = 2;   // the scene that shows a website designed by the AI (after Janus IA and clippana)
+  const SITE_SCENE = 4;   // the scene that shows a website designed by the AI (the last one)
+  const filmV = reel && reel.querySelector(".scene--film video");
+  function film(on) {   // the film plays only while its scene is the one playing
+    if (!filmV) return;
+    if (on) { if (!filmV.src) filmV.src = filmV.dataset.src; if (filmV.paused) { const p = filmV.play(); if (p) p.catch(() => { /* the still picture stays */ }); } }
+    else if (!filmV.paused) filmV.pause();
+  }
   let cur = 0, elapsed = 0, last = 0, held = false, hover = false, onScreen = false, siteTurn = 0, shownSite = null;
   function siteScene() {
     if (!SITES.length || !reel) return;
@@ -268,6 +274,7 @@
   const running = () => !held && !hover && onScreen && !document.hidden && !reduce.matches && !wins.length;
   function tick(now) {
     const dt = last ? now - last : 0; last = now;
+    film(scenes[cur] && scenes[cur].contains(filmV) && !held && onScreen && !document.hidden && !reduce.matches && !wins.length);
     if (running()) {
       elapsed += dt;
       const p = Math.min(1, elapsed / DUR);
@@ -277,7 +284,7 @@
     requestAnimationFrame(tick);
   }
   if (reel) {
-    tabs.forEach((b) => b.addEventListener("click", () => { if (+b.dataset.scene === 1 && cur === 1) siteTurn++; show(+b.dataset.scene); }));
+    tabs.forEach((b) => b.addEventListener("click", () => { if (+b.dataset.scene === SITE_SCENE && cur === SITE_SCENE) siteTurn++; show(+b.dataset.scene); }));
     const win = reel.querySelector(".reel-window");
     win.addEventListener("pointerenter", () => { hover = true; });
     win.addEventListener("pointerleave", () => { hover = false; });
@@ -300,7 +307,7 @@
   });
 
   // ── The window manager.
-  const page = [document.querySelector("header.top"), document.querySelector(".hero"), document.querySelector("main"), document.querySelector("footer")];
+  const page = [document.querySelector("header.top"), document.querySelector(".hero"), document.querySelector("main")];
   const scrim = el("div", "window-scrim");
   scrim.hidden = true;
   document.body.append(scrim);

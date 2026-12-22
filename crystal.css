@@ -1,0 +1,253 @@
+/* ── Crystal (v18, 2026-12-22) ───────────────────────────────────────────────────────────────────────────────────────
+   Jano: "use more of a crystal premium look for the portafolio page, like the updates you have done to janus ai and to
+   clippana". What he calls crystal, in his words of 12-21 and 12-22 about clippana's development site: see-through, not
+   "too solid"; the top bar a pill clear of the screen's edges on a computer, attached to the top on a phone; the windows
+   that pop up of the same make; and a dark mode that is not one colour.
+   So: a ground of real crystal (his J mark's slabs, rendered in Blender: violet, lavender and the mark's lime), and panes
+   of glass over it that blur what is behind. One pane is never inside another. EVERY see-through value of the site is in
+   the tokens below; style.css holds none. Print on glass is measured in pixels: portfolio-work/v18/contrast.mjs. */
+:root, :root[data-theme="dark"] {
+  --pane-tint: rgba(246, 243, 255, 0.055);
+  --pane-filter: blur(26px) saturate(1.45) brightness(0.37);
+  --bar-tint: rgba(23, 23, 27, 0.3);
+  --bar-filter: blur(26px) saturate(1.7) brightness(0.46);
+  --win-tint: rgba(29, 27, 38, 0.56);
+  --win-filter: blur(34px) saturate(1.7) brightness(0.62);
+  --pane-edge: rgba(236, 230, 255, 0.17);
+  --pane-top: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 0 34px rgba(205, 196, 234, 0.05);
+  --pane-shadow: 0 34px 70px -38px rgba(0, 0, 0, 0.95);
+  --pane-sheen: linear-gradient(125deg, rgba(255, 255, 255, 0.1) 0, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 76%, rgba(197, 240, 90, 0.05) 100%);
+  --bar-sheen: linear-gradient(125deg, rgba(255, 255, 255, 0.09) 0, rgba(255, 255, 255, 0) 34%);
+  --line: rgba(236, 230, 255, 0.14);
+  --line-strong: rgba(236, 230, 255, 0.24);
+  --node: #211e2c;
+  --ground-crystal: 0.8;
+  --glow-a: rgba(122, 88, 214, 0.34);
+  --glow-b: rgba(197, 240, 90, 0.1);
+  --glow-c: rgba(169, 154, 214, 0.2);
+  --track: rgba(236, 230, 255, 0.16);
+  --muted: #cdc9d8;
+  --scrim: rgba(14, 13, 19, 0.36);
+}
+:root[data-theme="light"] {
+  --pane-tint: rgba(255, 255, 255, 0.46);
+  --pane-filter: blur(26px) saturate(1.5);
+  --bar-tint: rgba(255, 255, 255, 0.66);
+  --bar-filter: blur(26px) saturate(1.7);
+  --win-tint: rgba(250, 248, 255, 0.84);
+  --win-filter: blur(34px) saturate(1.5);
+  --pane-edge: rgba(255, 255, 255, 0.85);
+  --pane-top: inset 0 1px 0 #ffffff, inset 0 0 30px rgba(255, 255, 255, 0.22);
+  --pane-shadow: 0 0 0 1px rgba(52, 32, 92, 0.06), 0 30px 60px -36px rgba(52, 32, 92, 0.45);
+  --pane-sheen: linear-gradient(125deg, rgba(255, 255, 255, 0.6) 0, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, 0) 76%, rgba(197, 240, 90, 0.12) 100%);
+  --bar-sheen: linear-gradient(125deg, rgba(255, 255, 255, 0.3) 0, rgba(255, 255, 255, 0) 34%);
+  --line: rgba(52, 32, 92, 0.14);
+  --line-strong: rgba(52, 32, 92, 0.24);
+  --node: #fbfaff;
+  --ground-crystal: 0.5;
+  --glow-a: rgba(122, 88, 214, 0.2);
+  --glow-b: rgba(197, 240, 90, 0.3);
+  --glow-c: rgba(169, 154, 214, 0.34);
+  --track: rgba(52, 32, 92, 0.16);
+  --muted: #444050;
+  --ok: #41590d;
+  --scrim: rgba(52, 40, 84, 0.3);
+}
+/* hairlines and the showreel's words follow the mode: the reel is a pane like the others, not a dark stage */
+:root[data-theme] {
+  --rule: var(--line);
+  --rule-strong: var(--line-strong);
+  --stage-ink: var(--ink);
+  --stage-soft: var(--ink2);
+  --stage-muted: var(--muted);
+  --stage-accent: var(--link);
+  --stage-track: var(--track);
+  --pane-radius: 24px;
+}
+
+/* 0. the ground: fixed behind the page; the crystal rises slowly as the page is scrolled (never by a clock) */
+.ground { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background-color: var(--paper); }
+.ground::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60vmax 46vmax at 84% -6%, var(--glow-a), transparent 70%), radial-gradient(46vmax 40vmax at -6% 58%, var(--glow-c), transparent 70%), radial-gradient(40vmax 34vmax at 96% 104%, var(--glow-b), transparent 70%); }
+.ground img { position: absolute; top: 0; left: 50%; width: max(100vw, 96vh); height: auto; margin-left: calc(max(100vw, 96vh) / -2); opacity: var(--ground-crystal); }
+body { background-image: none; background-color: transparent; }
+html { background-color: var(--paper); }
+@keyframes ground-rise { to { transform: translateY(calc(-100% + 100vh)); } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .ground img { animation: ground-rise linear both; animation-timeline: scroll(root); }
+  }
+}
+
+/* 1. one glass, for every pane */
+.sec-frame, .reel-window {
+  background: var(--pane-sheen), linear-gradient(var(--pane-tint), var(--pane-tint));
+  -webkit-backdrop-filter: var(--pane-filter);
+  backdrop-filter: var(--pane-filter);
+  border: 1px solid var(--pane-edge);
+  border-radius: var(--pane-radius);
+  box-shadow: var(--pane-top), var(--pane-shadow);
+}
+.sec-frame { padding: 2rem 2.6rem 2.5rem; margin-bottom: 2rem; scroll-margin-top: 6rem; }
+.sec-frame::before { content: none; }
+.sec-head h2 { font-size: 1.9rem; letter-spacing: -0.032em; }
+.reel-window { padding: 1.5rem 1.5rem 1.1rem 1.7rem; }
+.reel-viewport, .work-shot, .site-frame, .shot, .w-site-frame { border-radius: 14px; }
+.flow__node { background: var(--node); }
+.reel { margin-bottom: 2rem; }
+
+/* 2. the top bar: a pill clear of the edges on a computer. The pane is a layer behind the bar's words. */
+header.top { top: 0; padding: 10px 1.5rem 0; background: none; border-bottom: 0; isolation: isolate; }
+.nav { position: relative; max-width: 1120px; padding: 0.62rem 1.3rem; }
+.bar-frame { position: absolute; z-index: -1; inset: 0; border-radius: var(--pane-radius); background: var(--bar-sheen), linear-gradient(var(--bar-tint), var(--bar-tint)); -webkit-backdrop-filter: var(--bar-filter); backdrop-filter: var(--bar-filter); border: 1px solid var(--pane-edge); box-shadow: var(--pane-top), var(--pane-shadow); }
+.nav-links { gap: 1.25rem; }
+.nav-links a, .lang-switch, .lang-switch button, .theme-switch { color: var(--ink); }
+.lang-switch button[aria-pressed="false"] { opacity: 1; }
+
+/* 3. the windows that pop up: the same glass, a deeper tint (they stand over the page's words) */
+.window {
+  background: var(--pane-sheen), linear-gradient(var(--win-tint), var(--win-tint));
+  -webkit-backdrop-filter: var(--win-filter);
+  backdrop-filter: var(--win-filter);
+  border: 1px solid var(--pane-edge);
+  border-radius: var(--pane-radius);
+  box-shadow: var(--pane-top), 0 44px 110px -30px rgba(0, 0, 0, 0.75);
+}
+.window__bar { background: none; }
+.w-gallery--film { grid-template-columns: 2.06fr 1fr; }
+.w-gallery--film .shot:first-child { grid-row: span 2; }
+.window__close:hover, .window__close:focus-visible { background: var(--line-strong); }
+
+/* 4. the first screen: his mark in crystal between the name and the claim. Scrolling turns it (crystal.js). */
+.hero { position: relative; grid-template-columns: minmax(0, 1fr) 27.5rem; gap: 1.5rem 15rem; padding: 2.6rem 1.5rem 1.8rem; }
+.hero-name, .hero-pitch { position: relative; z-index: 1; }
+.hero-j { position: absolute; z-index: 0; left: 50%; top: 0.5rem; width: 18.2rem; aspect-ratio: 600 / 648; margin-left: -11.8rem; pointer-events: none; }
+.hero-j img, .hero-j canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-j canvas { opacity: 0; }
+.hero-j.is-drawn canvas { opacity: 1; }
+.hero-j.is-drawn img { opacity: 0; }
+.hero-where { white-space: nowrap; }
+.hero-claim { font-size: clamp(1.12rem, 1.7vw, 1.3rem); font-weight: 550; line-height: 1.36; }
+
+/* 5. the main button: the same light along its edge */
+.btn--primary { border-radius: 14px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 14px 30px -16px var(--primary); }
+
+/* 6. What I publish. The film in a cinema band across the pane; the pieces as a strip of real videos. */
+.sec-head--ctl { display: grid; grid-template-columns: 1fr auto; column-gap: 1.5rem; align-items: end; }
+.sec-head--ctl h2, .sec-head--ctl .note { grid-column: 1; }
+.play-ctl { grid-column: 2; grid-row: 1 / span 2; padding: 0.2rem 0; font: inherit; font-size: 0.88rem; font-weight: 600; color: var(--ink2); background: none; border: 0; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 4px; }
+.play-ctl::before { content: "❚❚ "; font-size: 0.75em; }
+.play-ctl[aria-pressed="true"]::before { content: "▶ "; }
+.play-ctl:hover, .play-ctl:focus-visible { color: var(--ink); outline: none; }
+.film-frame { position: relative; display: block; width: 100%; aspect-ratio: 2.35; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: #17171b; cursor: pointer; }
+.film-frame img, .film-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.film-frame video, .piece-frame video { opacity: 0; transition: opacity 0.4s ease; }
+.film-frame.is-playing video, .piece.is-playing video { opacity: 1; }
+.film-cap { margin: 0.55rem 0 0; font-size: 0.84rem; color: var(--muted); }
+.ch { cursor: pointer; }
+.ch h3 { margin: 0 0 0.25rem; font-size: 1.75rem; font-weight: 650; letter-spacing: -0.028em; transition: color 0.15s; }
+.ch:hover h3 { color: var(--link); }
+.ch-words { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 0.4rem 3rem; align-items: start; margin-top: 1.4rem; }
+.ch-words p { margin: 0 0 0.7rem; }
+.ch-words .kicker { margin: 0 0 0.2rem; }
+.ch-words .status { margin-bottom: 0; }
+.ch .summary { color: var(--ink2); font-size: 1rem; }
+.ch-acts { display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; margin: 0; }
+.ch--janus { margin-top: 2.2rem; padding-top: 2.2rem; border-top: 1px solid var(--rule); cursor: default; }
+.ch--janus:hover h3 { color: var(--ink); }
+.ch--janus .ch-words { margin: 0 0 1.5rem; }
+.ch--janus .facts { margin-top: 0.8rem; }
+.ch .facts b { color: var(--link); font-size: 1.25rem; }
+.pieces { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.piece { display: block; color: var(--ink); text-decoration: none; }
+.piece-frame { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #17171b; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.piece-frame img, .piece-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.piece:hover .piece-frame, .piece:focus-visible .piece-frame { transform: translateY(-4px); }
+.piece-date { display: block; margin-top: 0.65rem; font-family: var(--mono); font-size: 0.76rem; color: var(--muted); }
+.piece-title { display: block; margin-top: 0.1rem; font-size: 0.9rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+.piece-title::after { content: "\00a0↗"; color: var(--link); }
+.piece:hover .piece-title, .piece:focus-visible .piece-title { color: var(--link); }
+.piece:focus-visible { outline: none; }
+.piece:focus-visible .piece-title { text-decoration: underline; text-underline-offset: 3px; }
+
+/* the film and the pieces in the showreel */
+.reel-list { gap: 0.3rem; justify-content: space-between; }
+.scene--film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.scene--reels { background: none; }
+.scene--reels img { border-radius: 14px; }
+
+/* clippana's two pictures at one height: 1440×800 and 390×720 */
+.work-shots { grid-template-columns: 1fr 0.3009fr; }
+
+/* 7. contact is a pane too, and the page ends inside it */
+.contact.sec-frame { padding: 2.2rem 2.6rem 1.4rem; margin-bottom: 1.5rem; }
+.contact footer { margin-top: 1.8rem; padding: 1rem 0 0; border-top: 1px solid var(--rule); text-align: left; }
+.contact footer p { margin: 0; max-width: none; color: var(--muted); font-size: 0.85rem; }
+
+/* ── No blur to be had, or less transparency asked for: every pane is solid. Never see-through without blur. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-theme="dark"] { --pane-tint: #202126; --bar-tint: #202126; --win-tint: #26272d; }
+  :root[data-theme="light"] { --pane-tint: #f5f3f8; --bar-tint: #f5f3f8; --win-tint: #f5f3f8; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-theme="dark"] { --pane-tint: #202126; --bar-tint: #202126; --win-tint: #26272d; }
+  :root[data-theme="light"] { --pane-tint: #f5f3f8; --bar-tint: #f5f3f8; --win-tint: #f5f3f8; }
+}
+
+@media (max-width: 1100px) and (min-width: 1001px) {
+  .hero { gap: 1.5rem 9rem; }
+  .hero-j { width: 15rem; margin-left: -8.5rem; }
+  .hero-where { white-space: normal; max-width: 22rem; }
+}
+@media (max-width: 1000px) {
+  .hero { grid-template-columns: 1fr; gap: 1.2rem; }
+  .hero-where { white-space: normal; }
+  .hero-j { left: auto; right: 1.5rem; top: 0.6rem; margin-left: 0; width: 17rem; }
+  .hero-pitch { max-width: 36rem; }
+  .pieces { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem 1rem; }
+  .nav-links { gap: 0.9rem; }
+}
+
+/* The phone: the bar is attached to the top and the sides (Jano, 2026-12-22, of clippana: "on the phone lets not do that
+   for the top part"), the panes come closer to the edges, the blur is lighter work, the pieces pass sideways. */
+@media (max-width: 720px) {
+  :root[data-theme] { --pane-radius: 22px; }
+  :root[data-theme="dark"] { --ground-crystal: 0.64; }
+  :root[data-theme="light"] { --ground-crystal: 0.42; }
+  header.top { padding: 0; }
+  .nav { padding: 0.25rem 0.9rem; }
+  .bar-frame { inset: 0; border-radius: 0; border-width: 0 0 1px; box-shadow: none; }
+  .nav-links { gap: 0.1rem; }
+  .nav-links a, .nav-links a:nth-child(1), .nav-links a:nth-child(6) { display: none; }
+  .nav-links a.on-phone { display: inline-flex; }
+  .hero { padding: 1.5rem 1rem 1.1rem; gap: 0.9rem; }
+  .hero-j { width: 10.6rem; right: 0.1rem; top: -0.2rem; }
+  .hero h1 { font-size: 2.6rem; }
+  .hero-where { max-width: 13.4rem; white-space: normal; }
+  .hero-claim { font-size: 1.05rem; }
+  .sec-frame { padding: 1.4rem 1.15rem 1.6rem; margin-bottom: 1rem; scroll-margin-top: 4.5rem; }
+  .sec-head h2 { font-size: 1.55rem; }
+  .reel-window { padding: 0.8rem 0.8rem 0.6rem; }
+  .reel-list { gap: 0; }
+  .sec-head--ctl { grid-template-columns: 1fr; }
+  .play-ctl { grid-column: 1; grid-row: auto; justify-self: start; min-height: 44px; min-width: 44px; text-align: left; font-size: 0.9rem; }
+  .film-frame { aspect-ratio: 16 / 10; border-radius: 14px; }
+  .film-cap { font-size: 0.9rem; }
+  .ch-words { grid-template-columns: 1fr; }
+  .ch-words .status { margin-bottom: 0.6rem; }
+  .ch h3 { font-size: 1.5rem; }
+  .ch-acts { gap: 0 1.3rem; }
+  .pieces { display: flex; gap: 0.8rem; overflow-x: auto; scroll-snap-type: x proximity; margin: 0 -1.15rem; padding: 0 1.15rem 0.4rem; scrollbar-width: none; }
+  .pieces::-webkit-scrollbar { display: none; }
+  .pieces li { flex: 0 0 42%; scroll-snap-align: center; }
+  .piece-date { font-size: 0.875rem; }
+  .piece-title { font-size: 0.95rem; }
+  .contact.sec-frame { padding: 1.4rem 1.15rem 1rem; }
+  .contact footer p { font-size: 0.9rem; }
+  .w-gallery--film { grid-template-columns: 1fr; }
+  .window, .window--narrow { border-radius: 22px 22px 0 0; border-width: 1px 0 0; }
+}
+@media (max-width: 379px) {
+  .hero-j { width: 8.6rem; }
+  .hero h1 { font-size: 2.3rem; }
+  .nav-links a.on-phone:nth-of-type(2) { display: inline-flex; }
+}
