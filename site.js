@@ -267,6 +267,7 @@
   function show(i) {
     cur = i; elapsed = 0;
     if (i === SITE_SCENE) siteScene();
+    if (filmV && !filmV.src && scenes[i + 1] && scenes[i + 1].contains(filmV)) { filmV.preload = "auto"; filmV.src = filmV.dataset.src; }   // fetched one scene before it plays
     scenes.forEach((s) => s.classList.toggle("is-on", +s.dataset.scene === i));
     tabs.forEach((b) => { b.setAttribute("aria-current", String(+b.dataset.scene === i)); b.style.setProperty("--p", 0); });
     setCaption();
