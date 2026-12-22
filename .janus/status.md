@@ -4,9 +4,9 @@ stage: dev
 phase: ""
 phaseProgress: 0
 summary: "Portfolio"
-lastSyncedAt: "2026-12-22T17:58:42.947Z"
-lastSyncedCommit: "d15e0cd"
-lastSyncedCommitMessage: "portfolio v18: crystal look (see-through bar, panes and windows over a ground of"
+lastSyncedAt: "2026-12-22T18:18:43.396Z"
+lastSyncedCommit: "012c705"
+lastSyncedCommitMessage: "portfolio v18: the film is fetched one scene before it plays"
 ---
 
 ## Next Steps
