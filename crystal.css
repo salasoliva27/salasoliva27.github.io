@@ -3,55 +3,54 @@
    clippana". What he calls crystal, in his words of 12-21 and 12-22 about clippana's development site: see-through, not
    "too solid"; the top bar a pill clear of the screen's edges on a computer, attached to the top on a phone; the windows
    that pop up of the same make; and a dark mode that is not one colour.
-   So: a ground of real crystal (his J mark's slabs, rendered in Blender: violet, lavender and the mark's lime), and panes
+   So: a ground of real crystal (his J mark's slabs, rendered in Blender: smoked and clear glass and the mark's amber), and panes
    of glass over it that blur what is behind. One pane is never inside another. EVERY see-through value of the site is in
-   the tokens below; style.css holds none. Print on glass is measured in pixels: portfolio-work/v18/contrast.mjs. */
+   the tokens below; style.css holds none. Print on glass is measured in pixels: portfolio-work/v18/contrast.mjs.
+   v19 (2026-12-22): his six colours. The panes are Graphite glass with Steel Gray edges; a section lets less through than
+   the bar, the most that Titanium (#92969B, the colour he chose for secondary text) can spare at 4.5:1. */
 :root, :root[data-theme="dark"] {
-  --pane-tint: rgba(246, 243, 255, 0.055);
-  --pane-filter: blur(26px) saturate(1.45) brightness(0.37);
-  --bar-tint: rgba(23, 23, 27, 0.3);
-  --bar-filter: blur(26px) saturate(1.7) brightness(0.46);
-  --win-tint: rgba(29, 27, 38, 0.56);
-  --win-filter: blur(34px) saturate(1.7) brightness(0.62);
-  --pane-edge: rgba(236, 230, 255, 0.17);
-  --pane-top: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 0 34px rgba(205, 196, 234, 0.05);
+  --pane-tint: rgba(36, 40, 45, 0.5);
+  --pane-filter: blur(24px) saturate(2.2) brightness(0.385);
+  --bar-tint: rgba(17, 19, 21, 0.3);
+  --bar-filter: blur(26px) saturate(1.8) brightness(0.46);
+  --win-tint: rgba(36, 40, 45, 0.62);
+  --win-filter: blur(34px) saturate(2) brightness(0.5);
+  --pane-edge: #41464d;
+  --pane-top: inset 0 1px 0 rgba(240, 239, 234, 0.26), inset 0 0 34px rgba(240, 239, 234, 0.025);
   --pane-shadow: 0 34px 70px -38px rgba(0, 0, 0, 0.95);
-  --pane-sheen: linear-gradient(125deg, rgba(255, 255, 255, 0.1) 0, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 76%, rgba(197, 240, 90, 0.05) 100%);
-  --bar-sheen: linear-gradient(125deg, rgba(255, 255, 255, 0.09) 0, rgba(255, 255, 255, 0) 34%);
-  --line: rgba(236, 230, 255, 0.14);
-  --line-strong: rgba(236, 230, 255, 0.24);
-  --node: #211e2c;
-  --ground-crystal: 0.8;
-  --glow-a: rgba(122, 88, 214, 0.34);
-  --glow-b: rgba(197, 240, 90, 0.1);
-  --glow-c: rgba(169, 154, 214, 0.2);
-  --track: rgba(236, 230, 255, 0.16);
-  --muted: #cdc9d8;
-  --scrim: rgba(14, 13, 19, 0.36);
+  --pane-sheen: linear-gradient(125deg, rgba(240, 239, 234, 0.018) 0, rgba(240, 239, 234, 0) 30%, rgba(240, 239, 234, 0) 76%, rgba(197, 162, 74, 0.05) 100%);
+  --bar-sheen: linear-gradient(125deg, rgba(240, 239, 234, 0.08) 0, rgba(240, 239, 234, 0) 34%);
+  --line: #41464d;
+  --line-strong: #565c64;
+  --node: #1a1d20;
+  --ground-crystal: 0.6;
+  --glow-a: rgba(197, 162, 74, 0.13);
+  --glow-b: rgba(197, 162, 74, 0.12);
+  --glow-c: rgba(146, 150, 155, 0.13);
+  --track: #41464d;
+  --scrim: rgba(10, 11, 12, 0.4);
 }
 :root[data-theme="light"] {
   --pane-tint: rgba(255, 255, 255, 0.46);
-  --pane-filter: blur(26px) saturate(1.5);
-  --bar-tint: rgba(255, 255, 255, 0.66);
-  --bar-filter: blur(26px) saturate(1.7);
-  --win-tint: rgba(250, 248, 255, 0.84);
-  --win-filter: blur(34px) saturate(1.5);
-  --pane-edge: rgba(255, 255, 255, 0.85);
+  --pane-filter: blur(26px) saturate(1.7);
+  --bar-tint: rgba(255, 255, 255, 0.64);
+  --bar-filter: blur(26px) saturate(1.8);
+  --win-tint: rgba(250, 249, 246, 0.84);
+  --win-filter: blur(40px) saturate(1.7);
+  --pane-edge: rgba(255, 255, 255, 0.9);
   --pane-top: inset 0 1px 0 #ffffff, inset 0 0 30px rgba(255, 255, 255, 0.22);
-  --pane-shadow: 0 0 0 1px rgba(52, 32, 92, 0.06), 0 30px 60px -36px rgba(52, 32, 92, 0.45);
-  --pane-sheen: linear-gradient(125deg, rgba(255, 255, 255, 0.6) 0, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, 0) 76%, rgba(197, 240, 90, 0.12) 100%);
+  --pane-shadow: 0 0 0 1px rgba(65, 70, 77, 0.1), 0 30px 60px -36px rgba(17, 19, 21, 0.4);
+  --pane-sheen: linear-gradient(125deg, rgba(255, 255, 255, 0.6) 0, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, 0) 76%, rgba(197, 162, 74, 0.1) 100%);
   --bar-sheen: linear-gradient(125deg, rgba(255, 255, 255, 0.3) 0, rgba(255, 255, 255, 0) 34%);
-  --line: rgba(52, 32, 92, 0.14);
-  --line-strong: rgba(52, 32, 92, 0.24);
-  --node: #fbfaff;
+  --line: rgba(65, 70, 77, 0.22);
+  --line-strong: rgba(65, 70, 77, 0.36);
+  --node: #faf9f6;
   --ground-crystal: 0.5;
-  --glow-a: rgba(122, 88, 214, 0.2);
-  --glow-b: rgba(197, 240, 90, 0.3);
-  --glow-c: rgba(169, 154, 214, 0.34);
-  --track: rgba(52, 32, 92, 0.16);
-  --muted: #444050;
-  --ok: #41590d;
-  --scrim: rgba(52, 40, 84, 0.3);
+  --glow-a: rgba(197, 162, 74, 0.2);
+  --glow-b: rgba(197, 162, 74, 0.26);
+  --glow-c: rgba(146, 150, 155, 0.24);
+  --track: rgba(65, 70, 77, 0.22);
+  --scrim: rgba(36, 40, 45, 0.3);
 }
 /* hairlines and the showreel's words follow the mode: the reel is a pane like the others, not a dark stage */
 :root[data-theme] {
@@ -69,6 +68,8 @@
 .ground { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background-color: var(--paper); }
 .ground::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60vmax 46vmax at 84% -6%, var(--glow-a), transparent 70%), radial-gradient(46vmax 40vmax at -6% 58%, var(--glow-c), transparent 70%), radial-gradient(40vmax 34vmax at 96% 104%, var(--glow-b), transparent 70%); }
 .ground img { position: absolute; top: 0; left: 50%; width: max(100vw, 96vh); height: auto; margin-left: calc(max(100vw, 96vh) / -2); opacity: var(--ground-crystal); }
+/* each mode has its own slabs: smoked glass on deep black, clear glass on warm white (smoke reads as smears there) */
+:root[data-theme="dark"] .ground .on-light, :root[data-theme="light"] .ground .on-dark { display: none; }
 body { background-image: none; background-color: transparent; }
 html { background-color: var(--paper); }
 @keyframes ground-rise { to { transform: translateY(calc(-100% + 100vh)); } }
@@ -138,7 +139,7 @@ header.top { top: 0; padding: 10px 1.5rem 0; background: none; border-bottom: 0;
 .play-ctl::before { content: "❚❚ "; font-size: 0.75em; }
 .play-ctl[aria-pressed="true"]::before { content: "▶ "; }
 .play-ctl:hover, .play-ctl:focus-visible { color: var(--ink); outline: none; }
-.film-frame { position: relative; display: block; width: 100%; aspect-ratio: 2.35; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: #17171b; cursor: pointer; }
+.film-frame { position: relative; display: block; width: 100%; aspect-ratio: 2.35; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: #111315; cursor: pointer; }
 .film-frame img, .film-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
 .film-frame video, .piece-frame video { opacity: 0; transition: opacity 0.4s ease; }
 .film-frame.is-playing video, .piece.is-playing video { opacity: 1; }
@@ -159,7 +160,7 @@ header.top { top: 0; padding: 10px 1.5rem 0; background: none; border-bottom: 0;
 .ch .facts b { color: var(--link); font-size: 1.25rem; }
 .pieces { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
 .piece { display: block; color: var(--ink); text-decoration: none; }
-.piece-frame { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #17171b; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.piece-frame { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #111315; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .piece-frame img, .piece-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .piece:hover .piece-frame, .piece:focus-visible .piece-frame { transform: translateY(-4px); }
 .piece-date { display: block; margin-top: 0.65rem; font-family: var(--mono); font-size: 0.76rem; color: var(--muted); }
@@ -170,6 +171,7 @@ header.top { top: 0; padding: 10px 1.5rem 0; background: none; border-bottom: 0;
 .piece:focus-visible .piece-title { text-decoration: underline; text-underline-offset: 3px; }
 
 /* the film and the pieces in the showreel */
+.reel-s { opacity: 1; }
 .reel-list { gap: 0.3rem; justify-content: space-between; }
 .scene--film video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .scene--reels { background: none; }
@@ -185,12 +187,12 @@ header.top { top: 0; padding: 10px 1.5rem 0; background: none; border-bottom: 0;
 
 /* ── No blur to be had, or less transparency asked for: every pane is solid. Never see-through without blur. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  :root[data-theme="dark"] { --pane-tint: #202126; --bar-tint: #202126; --win-tint: #26272d; }
-  :root[data-theme="light"] { --pane-tint: #f5f3f8; --bar-tint: #f5f3f8; --win-tint: #f5f3f8; }
+  :root[data-theme="dark"] { --pane-tint: #24282d; --bar-tint: #24282d; --win-tint: #24282d; }
+  :root[data-theme="light"] { --pane-tint: #faf9f6; --bar-tint: #faf9f6; --win-tint: #faf9f6; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  :root[data-theme="dark"] { --pane-tint: #202126; --bar-tint: #202126; --win-tint: #26272d; }
-  :root[data-theme="light"] { --pane-tint: #f5f3f8; --bar-tint: #f5f3f8; --win-tint: #f5f3f8; }
+  :root[data-theme="dark"] { --pane-tint: #24282d; --bar-tint: #24282d; --win-tint: #24282d; }
+  :root[data-theme="light"] { --pane-tint: #faf9f6; --bar-tint: #faf9f6; --win-tint: #faf9f6; }
 }
 
 @media (max-width: 1100px) and (min-width: 1001px) {
@@ -211,8 +213,8 @@ header.top { top: 0; padding: 10px 1.5rem 0; background: none; border-bottom: 0;
    for the top part"), the panes come closer to the edges, the blur is lighter work, the pieces pass sideways. */
 @media (max-width: 720px) {
   :root[data-theme] { --pane-radius: 22px; }
-  :root[data-theme="dark"] { --ground-crystal: 0.64; }
-  :root[data-theme="light"] { --ground-crystal: 0.42; }
+  :root[data-theme="dark"] { --ground-crystal: 0.54; }
+  :root[data-theme="light"] { --ground-crystal: 0.36; }
   header.top { padding: 0; }
   .nav { padding: 0.25rem 0.9rem; }
   .bar-frame { inset: 0; border-radius: 0; border-width: 0 0 1px; box-shadow: none; }

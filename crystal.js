@@ -11,7 +11,7 @@
 
   // ── 1. The crystal J
   const box = document.querySelector(".hero-j");
-  const REST = 9, LAST = 32;            // the picture it rests on (the <img> in the page), and the last of the turn
+  const REST = 26, LAST = 32, END = 0;   // the picture it rests on (the <img> in the page: its facets show), the last one, and where the scroll leads
   if (box && !reduce.matches && !saving) {
     const canvas = box.querySelector("canvas"), ctx = canvas.getContext("2d");
     const step = phone.matches ? 3 : 1;  // a phone loads a third of the pictures; the blend covers the gaps
@@ -32,7 +32,7 @@
       const o = t > 0.5 ? 1 - t : t;
       if (o > 0.02) { ctx.globalAlpha = o; ctx.drawImage(pics.get(t > 0.5 ? a : b), 0, 0, W, H); ctx.globalAlpha = 1; }
     }
-    const goal = () => { const h = box.getBoundingClientRect().height * 1.9 + 120; return REST + (LAST - REST) * clamp(scrollY / h, 0, 1); };
+    const goal = () => { const h = box.getBoundingClientRect().height * 1.9 + 120; return REST + (END - REST) * clamp(scrollY / h, 0, 1); };
     function tick(now) {
       queued = false;
       const intro = clamp((now - t0) / 1300, 0, 1), e = 1 - Math.pow(1 - intro, 3);
@@ -43,7 +43,7 @@
     }
     const queue = () => { if (!queued && ready) { queued = true; requestAnimationFrame(tick); } };
     const start = () => {
-      Promise.all(ids.map((i) => new Promise((ok, no) => { const im = new Image(); im.onload = () => { pics.set(i, im); ok(); }; im.onerror = no; im.src = `img/j/${String(i).padStart(2, "0")}.webp`; })))
+      Promise.all(ids.map((i) => new Promise((ok, no) => { const im = new Image(); im.onload = () => { pics.set(i, im); ok(); }; im.onerror = no; im.src = `img/ja/${String(i).padStart(2, "0")}.webp`; })))
         .then(() => {
           size(); ready = true;
           // the turn on arrival only if the first screen is still in view; otherwise it is simply where the scroll says

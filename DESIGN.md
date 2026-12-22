@@ -226,3 +226,30 @@ you have done to janus ai and to clippana". (MAIA was never on the page; the che
   `node v18/perf.mjs` times the frames: measure it only when no other job holds the graphics card.
 - **To rebuild:** `v18/patch.mjs` writes index.html, i18n.js and site.js from the committed v17; from now on edit the files
   themselves.
+
+## v19 (2026-12-22): his six colours
+
+Jano, the same afternoon as v18: "i want this to be the color pallette", with a table. Each colour does the job he gave it;
+violet, lavender and lime (the brand board of 2026-11-16) are gone from every surface. v14's palette above is history.
+
+| Colour | Hex | His job for it | Token |
+|---|---|---|---|
+| Muted Amber | `#C5A24A` | brand accent | `--link`, `--primary`, `--ok`, `--mark`, the mark's tip |
+| Deep Black | `#111315` | main background | `--paper`, letters on amber |
+| Graphite | `#24282D` | cards and sections | `--pane-tint`, `--win-tint`, `--surface` |
+| Steel Gray | `#41464D` | borders and dividers | `--pane-edge`, `--line`, `--track` |
+| Titanium | `#92969B` | secondary text | `--muted` |
+| Warm White | `#F0EFEA` | primary text | `--ink` |
+
+- **Titanium sets how see-through a section can be.** At 4.5:1 it needs a ground no lighter than about `#2F2F2F`, so a
+  dark section lets about a fifth of what is behind through (v18: a third); the bar, whose words are Warm White, still a third.
+  More glass means a lighter secondary text: his decision, not a tweak.
+- **The crystal is smoked glass and amber** (`portfolio-work/v19/crystal_j.py`), and each mode has its own slabs: smoke on
+  black (`img/ground19.*`), clear glass on warm white (`img/ground19-light.*`; the smoke read as smears there). The J rests
+  at the angle that shows its facets (picture 26) and turns towards 0 with the scroll.
+- **Light mode** is the same six, places changed: Warm White ground, Deep Black text, Steel Gray secondary text. Amber is
+  2.1:1 on warm white: there it is a fill, and the text accent is a deep amber `#5F4A10`.
+- **Mark, tab icon, share picture:** titanium slabs, steel foot, amber tip (`v19/logo19.mjs`, for this site only: the CV's
+  mark is not touched). New file names: `icon-j2.svg`, `img/icon-j2-*.png`, `img/og-19.png`.
+- **Checks:** `node verify-v19.mjs [liveUrl]` (v18's, plus: each colour in its job read in the browser, the old ones nowhere)
+  and `node v18/contrast.mjs [liveUrl]`, both in `C:/Users/salas/portfolio-work`.
