@@ -4,9 +4,9 @@ stage: dev
 phase: ""
 phaseProgress: 0
 summary: "Portfolio"
-lastSyncedAt: "2026-12-01T22:07:09.043Z"
-lastSyncedCommit: "cfeceb0"
-lastSyncedCommitMessage: "portfolio v17: rule 03 in his words — the map is shown on a call, handed over an"
+lastSyncedAt: "2026-12-22T17:58:42.947Z"
+lastSyncedCommit: "d15e0cd"
+lastSyncedCommitMessage: "portfolio v18: crystal look (see-through bar, panes and windows over a ground of"
 ---
 
 ## Next Steps
